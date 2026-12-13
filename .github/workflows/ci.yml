@@ -36,11 +36,35 @@ jobs:
         run: |
           python - <<'PY'
           import os
+          import sys
           import joblib
+          import sklearn
+          import numpy
+          import pandas
+          import xgboost
 
-          model_path = 'models/superkart_sales_model.pkl'
-          assert os.path.exists(model_path), 'Model file not found'
-          model = joblib.load(model_path)
-          print('Model loaded successfully.')
-          print('Model type:', type(model).__name__)
+          print("Python version:", sys.version)
+          print("scikit-learn:", sklearn.__version__)
+          print("joblib:", joblib.__version__)
+          print("numpy:", numpy.__version__)
+          print("pandas:", pandas.__version__)
+          print("xgboost:", xgboost.__version__)
+
+          model_path = "models/superkart_sales_model.pkl"
+
+          print("Model path:", model_path)
+          print("Model exists:", os.path.exists(model_path))
+
+          if os.path.exists(model_path):
+              print("Model size:", os.path.getsize(model_path), "bytes")
+
+          try:
+              model = joblib.load(model_path)
+              print("Model loaded successfully.")
+              print("Model type:", type(model).__name__)
+          except Exception as e:
+              print("\nMODEL LOADING FAILED")
+              print("Exception type:", type(e).__name__)
+              print("Exception message:", str(e))
+              raise
           PY
