@@ -21,7 +21,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.13"
 
       - name: Install dependencies
         run: |
@@ -36,14 +36,13 @@ jobs:
         run: |
           python - <<'PY'
           import os
-          import sys
           import joblib
           import sklearn
           import numpy
           import pandas
           import xgboost
 
-          print("Python version:", sys.version)
+          print("Python environment verified.")
           print("scikit-learn:", sklearn.__version__)
           print("joblib:", joblib.__version__)
           print("numpy:", numpy.__version__)
@@ -52,19 +51,19 @@ jobs:
 
           model_path = "models/superkart_sales_model.pkl"
 
-          print("Model path:", model_path)
-          print("Model exists:", os.path.exists(model_path))
+          assert os.path.exists(
+              model_path
+          ), "Model file not found"
 
-          if os.path.exists(model_path):
-              print("Model size:", os.path.getsize(model_path), "bytes")
+          print("Model file exists.")
+          print(
+              "Model size:",
+              os.path.getsize(model_path),
+              "bytes"
+          )
 
-          try:
-              model = joblib.load(model_path)
-              print("Model loaded successfully.")
-              print("Model type:", type(model).__name__)
-          except Exception as e:
-              print("\nMODEL LOADING FAILED")
-              print("Exception type:", type(e).__name__)
-              print("Exception message:", str(e))
-              raise
+          model = joblib.load(model_path)
+
+          print("Model loaded successfully.")
+          print("Model type:", type(model).__name__)
           PY
